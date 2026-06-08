@@ -1,0 +1,44 @@
+{
+  "summary": "First-run testing of Hotel Delfino React port. Backend: 29/29 pytest tests passing across menus, auth, orders, PDF, summary, rooms-status, print queue, settings, QR. Frontend: guest flow (home -> /order with room/qty/INS -> /success) works; admin login -> /admin -> order detail (reprint + download-pdf) works; all 6 nav buttons (menus/preview/printer/summary/qr/settings) navigate correctly; language switching IT/EN/DE works; empty-room and empty-cart show alert-modal. Minor issues only.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "/api/orders/{id}/pdf", "issue": "Accepts ?token=... but no Bearer header path — works as designed for <a href> downloads."},
+      {"endpoint": "/api/orders/{id}/email", "issue": "Expected 400 when RESEND_API_KEY is empty (intentional, not a bug)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "OrderPage qty-plus buttons", "issue": "First click triggered an overlay (line 438 div) intercepting subsequent clicks until the element was re-queried. Re-querying by data-testid after each click works around it. Consider stable refs/keys so Playwright (and real users on slow devices) don't see intercepted clicks during re-render.", "selector": "[data-testid^=\"qty-plus-\"]", "priority": "LOW"},
+      {"component": "RoomsStatusBanner.jsx", "issue": "Banner renders correctly on /admin (Ordinato/Mancano/Sconosciute counts visible) but is missing a stable data-testid. Spec calls it 'rooms-status banner visible'.", "selector": "(missing) data-testid=\"rooms-status-banner\"", "priority": "LOW"},
+      {"component": "SuccessPage", "issue": "Room number renders into the DOM but textContent extraction reported it as missing; visually correct in screenshot. Consider adding data-testid=\"success-room\" on the room value cell so it can be asserted reliably.", "selector": "/success room value", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/backend_test.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "(Optional) Add data-testid=\"rooms-status-banner\" to /app/frontend/src/components/RoomsStatusBanner.jsx root container so admin smoke tests can assert presence directly.",
+    "(Optional) Add data-testid=\"success-room\" to the room value on SuccessPage.",
+    "(Optional) Investigate the OrderPage qty-plus re-render: a div in OrderPage.jsx ~line 438 briefly intercepts pointer events after each click; users on touch devices may need to tap twice."
+  ],
+  "critical_code_review_comments": [
+    "server.py is 1075 lines — consider splitting into routers (auth, menus, orders, print, settings, qr) for maintainability.",
+    "JWT_SECRET has a dev default ('delfino-dev-secret-change-in-production'); ensure it is overridden in production via env.",
+    "CORS is open (allow_origins=['*']) with allow_credentials=True — acceptable for a public QR-driven app but worth noting.",
+    "_id field on settings collection is used as a string ('main'); fine but unconventional.",
+    "orders_summary endpoint correctly merges kids_* into adult buckets; logic OK."
+  ],
+  "updated_files": [
+    "/app/backend/tests/backend_test.py"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "95%"},
+  "test_credentials": "admin@hotel.com / admin123 (seeded by backend on startup).",
+  "seed_data_creation": "Created orders with room_number prefixed TEST_204 via backend tests and frontend guest flow. WEEK_MENUS and kids menu are auto-seeded by server startup.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Backend test file at /app/backend/tests/backend_test.py covers all required endpoints (29 cases, all pass). Frontend Playwright flow validated end-to-end. INS/CONT side buttons (testid pattern secondo-<itemId>-INS) only appear once a Secondi item has quantity > 0; to test INS, click qty-plus on a secondi item first and the side rows will render."
+}
