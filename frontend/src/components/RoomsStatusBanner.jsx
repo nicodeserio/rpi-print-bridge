@@ -5,7 +5,7 @@ import { COLORS, RADII, SPACING } from "@/theme";
 
 export default function RoomsStatusBanner({ status }) {
   return (
-    <div style={B.wrap}>
+    <div style={B.wrap} data-testid="rooms-status-banner">
       <div style={B.summaryRow}>
         <span style={{ ...B.pillBase, background: "#16a34a" }}><CheckCircle2 size={14} color="#fff" /> Ordinato: {status.ordered_count}</span>
         <span style={{ ...B.pillBase, background: "#dc2626" }}><XCircle size={14} color="#fff" /> Mancano: {status.missing_count}</span>
