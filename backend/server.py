@@ -1054,6 +1054,16 @@ async def update_settings(body: SettingsUpdate, _=Depends(get_current_admin)) ->
     return s or {}
 
 
+# ---------- Bridge script download (byte-exact, evita corruzione copia-incolla) ----------
+@api.get("/bridge/script")
+async def download_bridge_script() -> Response:
+    """Serve l'esatto bridge.py così il Raspberry può scaricarlo via curl senza errori."""
+    script_path = ROOT_DIR.parent / "bridge" / "bridge.py"
+    if not script_path.exists():
+        raise HTTPException(status_code=404, detail="bridge.py non trovato")
+    return Response(content=script_path.read_bytes(), media_type="text/x-python")
+
+
 # ---------- QR ----------
 @api.get("/qr.png")
 async def qr_png(url: Optional[str] = None) -> Response:
