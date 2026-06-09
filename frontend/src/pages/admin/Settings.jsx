@@ -25,8 +25,7 @@ export default function AdminSettings() {
       setGuestUrl(s?.guest_app_url || "");
       setLoading(false);
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [navigate]);
 
   const save = async () => {
     setSaving(true);

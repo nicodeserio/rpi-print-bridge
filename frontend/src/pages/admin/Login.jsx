@@ -16,8 +16,7 @@ export default function AdminLogin() {
 
   useEffect(() => {
     if (getToken()) navigate("/admin", { replace: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [navigate]);
 
   const submit = async () => {
     setErr(null);

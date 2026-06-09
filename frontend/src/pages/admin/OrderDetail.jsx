@@ -42,8 +42,7 @@ export default function AdminOrderDetail() {
         setLoading(false);
       }
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, navigate]);
 
   const openPdf = () => {
     const tok = getToken();

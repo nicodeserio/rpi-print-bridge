@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, Trash2 } from "lucide-react";
 
@@ -18,7 +18,7 @@ export default function AdminMenus() {
   const [saving, setSaving] = useState(false);
   const [savedTick, setSavedTick] = useState(false);
 
-  const load = async (d) => {
+  const load = useCallback(async (d) => {
     setLoading(true);
     try {
       const m = await api.getMenuByDay(d);
@@ -29,13 +29,12 @@ export default function AdminMenus() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (!getToken()) { navigate("/admin/login", { replace: true }); return; }
     load(day);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day]);
+  }, [day, load, navigate]);
 
   const setItemField = (catIdx, itemIdx, langKey, value) => {
     setMenu((prev) => ({

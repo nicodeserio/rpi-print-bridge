@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Eye, Printer, BarChart3, BookOpen, QrCode, Settings as SettingsIcon, LogOut, Search, ChevronRight, UtensilsCrossed } from "lucide-react";
 
@@ -37,12 +37,14 @@ export default function AdminOrders() {
     }
   }, [date, table, navigate]);
 
+  const didInit = useRef(false);
   useEffect(() => {
+    if (didInit.current) return;
+    didInit.current = true;
     if (!getToken()) { navigate("/admin/login", { replace: true }); return; }
     setLoading(true);
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load, navigate]);
 
   const logout = () => { clearToken(); navigate("/admin/login", { replace: true }); };
 

@@ -1,0 +1,39 @@
+{
+  "summary": "Frontend-only regression test after the React-hooks dependency refactor across 11 files. Validated all behaviors called out in the request: guest home, /order, admin login, Orders date filter (no auto-reload), Menus day tabs reload, Printer 5s polling, Summary date no auto-reload + Calcola button, Preview 7 day cards, and OrderDetail ticket. NO regressions detected. 0 pageerrors, 0 console.error (other than a pre-existing React shorthand-borderColor warning).",
+  "backend_issues": { "critical": [], "minor": [] },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "behaviors_verified": [
+    {"check": "Guest home (/) loads, 'Hotel Delfino' + 'Inizia/ordine' visible", "result": "PASS"},
+    {"check": "/order loads with 23 qty-plus buttons; clicking +1 updates selected-count to '1 piatto'", "result": "PASS"},
+    {"check": "Admin login admin@hotel.com / admin123 lands on /admin and orders-list is visible", "result": "PASS"},
+    {"check": "Orders date change does NOT auto-reload (0 /api/orders GETs in 2s after fill)", "result": "PASS"},
+    {"check": "apply-filter-btn triggers a single /api/orders reload", "result": "PASS"},
+    {"check": "/admin/printer, /admin/menus, /admin/summary, /admin/preview, /admin/qr, /admin/settings all load while authenticated (no redirect to login, no crash)", "result": "PASS"},
+    {"check": "Menus day-tab-3 click triggers menu reload", "result": "PASS"},
+    {"check": "Printer page polls print-status (>=2 requests over 12s @ 5s interval)", "result": "PASS"},
+    {"check": "Summary date change does NOT auto-reload; summary-load-btn triggers one summary request", "result": "PASS"},
+    {"check": "Preview shows 7 day cards (Lun-Dom all present)", "result": "PASS"},
+    {"check": "Order card click opens /admin/order/:id with full ticket (Hotel Delfino, TAVOLO, CAMERA TEST_204, Ristampa in cucina, Scarica/Stampa A6)", "result": "PASS"},
+    {"check": "No infinite re-render loops anywhere (no runaway requests; pages remain responsive across navigation)", "result": "PASS"},
+    {"check": "0 JavaScript pageerrors during full flow", "result": "PASS"}
+  ],
+  "test_report_links": ["/app/test_reports/iteration_2.json"],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Refactor is clean: grep for `eslint-disable react-hooks` in /app/frontend/src returns 0 matches — all suppressions removed.",
+    "Orders.jsx and Summary.jsx correctly use didInit ref + useCallback to satisfy exhaustive-deps without re-introducing date-change auto-reload.",
+    "Menus.jsx load() is useCallback([]) and effect deps include [day, load, navigate] — day tab change correctly triggers reload.",
+    "Printer.jsx setInterval(load, 5000) inside an effect with deps [load, navigate] verified at runtime (2 polls in 12s)."
+  ],
+  "updated_files": [],
+  "success_rate": { "backend": "n/a (frontend-only)", "frontend": "100%" },
+  "test_credentials": "admin@hotel.com / admin123 (per /app/memory/test_credentials.md PREVIEW section)",
+  "seed_data_creation": "None created in this iteration. Used pre-existing order on 2026-06-08 (id 5832861f-d507-44ef-9867-b42a8ad74bac, CAMERA TEST_204) to verify OrderDetail ticket render.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Hook-refactor regression suite is purely behavioral. Key invariants to re-check if anything in these files changes: (1) Orders/Summary date inputs must not auto-fire requests on fill, only on apply/Calcola; (2) Menus day tabs MUST refetch on click; (3) Printer 5s interval must still tick. Use date 2026-06-08 to find a real order for OrderDetail testing."
+}

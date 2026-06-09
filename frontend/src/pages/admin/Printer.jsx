@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft, Info, Eye, EyeOff, Copy } from "lucide-react";
 
@@ -31,7 +31,7 @@ export default function AdminPrinter() {
   const [showToken, setShowToken] = useState(false);
   const [msg, setMsg] = useState(null);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     try {
       const s = await api.getSettings();
       setIp(s.printer_ip || "");
@@ -44,15 +44,14 @@ export default function AdminPrinter() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     if (!getToken()) { navigate("/admin/login", { replace: true }); return; }
     load();
     const t = setInterval(() => { api.printStatus().then(setStatus).catch(() => {}); }, 5000);
     return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load, navigate]);
 
   const flash = (m) => { setMsg(m); setTimeout(() => setMsg(null), 4000); };
 

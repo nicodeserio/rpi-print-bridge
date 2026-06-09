@@ -46,8 +46,7 @@ export default function OrderPage() {
         setAllergenLegend(al.allergens || []);
       } catch {}
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayParam]);
+  }, [previewDay]);
 
   const changeVariantCount = (key, delta) => {
     setVariantCounts((prev) => ({ ...prev, [key]: Math.max(0, Math.min(20, (prev[key] || 0) + delta)) }));

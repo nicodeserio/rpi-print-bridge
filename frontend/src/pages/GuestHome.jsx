@@ -47,8 +47,7 @@ export default function GuestHome() {
         setLoading(false);
       }
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dayParam]);
+  }, [previewDay]);
 
   if (loading) {
     return <div style={S.centered}><Spinner size={40} /></div>;

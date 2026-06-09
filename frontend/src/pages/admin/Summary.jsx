@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { ChevronLeft } from "lucide-react";
 
@@ -17,7 +17,7 @@ export default function AdminSummary() {
   const [err, setErr] = useState(null);
   const [msg, setMsg] = useState(null);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setErr(null);
     setLoading(true);
     try {
@@ -32,13 +32,15 @@ export default function AdminSummary() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [date]);
 
+  const didInit = useRef(false);
   useEffect(() => {
+    if (didInit.current) return;
+    didInit.current = true;
     if (!getToken()) { navigate("/admin/login", { replace: true }); return; }
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load, navigate]);
 
   const flash = (m) => { setMsg(m); setTimeout(() => setMsg(null), 4000); };
 

@@ -40,8 +40,7 @@ export default function AdminPreview() {
   useEffect(() => {
     if (!getToken()) { navigate("/admin/login", { replace: true }); return; }
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load, navigate]);
 
   return (
     <div style={S.root}>

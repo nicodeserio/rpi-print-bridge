@@ -20,8 +20,7 @@ export default function AdminQR() {
       setSettings(s);
       setLoading(false);
     })();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [navigate]);
 
   if (loading || !settings) return <div style={S.center}><Spinner size={40} /></div>;
 
