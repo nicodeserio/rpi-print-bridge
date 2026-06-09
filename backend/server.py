@@ -442,6 +442,8 @@ async def update_menu(day: int, body: MenuUpdate, _=Depends(get_current_admin)) 
 async def create_order(body: OrderCreate) -> dict:
     if not (body.room_number or "").strip():
         raise HTTPException(status_code=400, detail="Numero camera obbligatorio")
+    if not body.items or len(body.items) == 0:
+        raise HTTPException(status_code=400, detail="Seleziona almeno un piatto")
     dow = _today_dow()
     menu = await db.menus.find_one({"day_of_week": dow}, {"_id": 0})
     menu_title_it = menu["title"]["it"] if menu else "Menu"
