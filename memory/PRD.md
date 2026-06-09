@@ -48,5 +48,24 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   Config: api_base=https://rpi-print-bridge.preview.emergentagent.com/api, token=cac17028619f40c29753473cc1f8e76a,
   printer Xprinter POS-80 at 192.168.1.9:9100. Verified end-to-end: test + order print OK.
 - Useful: `journalctl -u hotel-bridge -f` (logs), `sudo systemctl restart hotel-bridge`.
-- NOTE: agent cannot SSH to local IPs; all Pi setup done by guiding the user via Mac Terminal
-  (bridge.py transferred as base64 to avoid ESC/POS byte corruption on paste).
+- NOTE: agent cannot SSH to local IPs; all Pi setup done by guiding the user via Mac Terminal.
+
+## Print bridge — production cutover & rendering fixes (2026-06-09, later)
+- Bridge now points to PRODUCTION: api_base=https://table-to-kitchen-17.emergent.host/api
+  token=cf5e53669e7a4900bffc456652b12946 (rotated; old tokens invalidated to kill phantom bridges).
+- Printer changed to 192.168.1.11:9100 (updated in production settings via PUT /api/admin/settings).
+- ROOT CAUSE of broken prints: the new printer (.11) does NOT support ESC/POS "GS !" size commands
+  → it swallowed room number + dish rows. FIX: bridge.py render now uses "ESC !" (select print mode)
+  for bold/double size + ASCII "-" instead of em-dash. Universally compatible.
+- Reliable transfer: added GET /api/bridge/script (serves /app/bridge/bridge.py byte-exact) so the Pi
+  downloads via curl (copy-paste was corrupting the file → wrong md5). Pi bridge.py md5 = 31d34ffa70324749c4727f68572e0cc2.
+- New comanda layout (user-requested): TAVOLO big (line 1) > Camera small (line 2) > Ora > menu title >
+  sections with extra spacing. Removed hotel-name header, "COMANDA", and "Buon servizio!".
+- Other preview changes NOT yet deployed to prod (need a Deploy): bigger guest-home fonts,
+  Emergent badge hidden, empty-order backend guard (POST /api/orders rejects 0 items).
+
+## Backlog / Next
+- P0 (optional): user can redeploy production to publish: bigger menu fonts, hidden Emergent badge,
+  empty-order guard, and the /api/bridge/script endpoint. Printing already works without it.
+- P1: split server.py into routers; set production JWT_SECRET + ADMIN_*_SEED via deploy secrets.
+- P2: RESEND_API_KEY for email-to-printer; Vite migration if non-Emergent host targeted.
