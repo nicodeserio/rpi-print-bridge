@@ -60,14 +60,19 @@ INIT = ESC + b"@"  # initialize
 ALIGN_LEFT = ESC + b"a" + b"0"
 ALIGN_CENTER = ESC + b"a" + b"1"
 ALIGN_RIGHT = ESC + b"a" + b"2"
-BOLD_ON = ESC + b"E" + b"1"
-BOLD_OFF = ESC + b"E" + b"0"
-DOUBLE_ON = GS + b"!" + b"\x11"  # double width + double height
-DOUBLE_OFF = INIT  # reset to defaults instead of GS!\x00 (avoid NUL)
-TRIPLE_ON = GS + b"!" + b"\x22"  # 3x width + 3x height for room number
-TRIPLE_OFF = INIT  # reset to defaults (avoid NUL parameter)
-WIDE_ON = GS + b"!" + b"\x10"
-WIDE_OFF = INIT
+# Use ESC '!' (select print mode) instead of GS '!' (character size):
+# ESC '!' is the oldest/most universally supported ESC-POS command and works on
+# cheap/clone printers that ignore or mis-handle GS '!'. Bits: 0x08 emphasized(bold),
+# 0x10 double-height, 0x20 double-width. We drive bold via ESC '!' too so the modes
+# compose correctly (mixing ESC 'E' + ESC '!' can cancel emphasis on some printers).
+BOLD_ON = ESC + b"!" + b"\x08"   # emphasized, normal size
+BOLD_OFF = ESC + b"!" + b"\x00"  # all modes off
+DOUBLE_ON = ESC + b"!" + b"\x38"  # bold + double width + double height (dishes)
+DOUBLE_OFF = ESC + b"!" + b"\x00"
+TRIPLE_ON = ESC + b"!" + b"\x38"  # max with ESC '!' = bold + double w/h (room number)
+TRIPLE_OFF = ESC + b"!" + b"\x00"
+WIDE_ON = ESC + b"!" + b"\x28"   # bold + double width (hotel name)
+WIDE_OFF = ESC + b"!" + b"\x00"
 # Cut: GS V A n => feed n dots then full cut (no NUL byte)
 CUT = GS + b"V" + b"A" + b"\x40"  # feed 64 dots, then full cut
 PARTIAL_CUT = GS + b"V" + b"B" + b"\x40"
@@ -103,10 +108,10 @@ def render_order(p: dict) -> bytes:
     # Room number BIG
     out += ALIGN_LEFT + BOLD_ON
     out += _txt("CAMERA: ") + BOLD_OFF + TRIPLE_ON
-    out += _txt(p.get("room") or "—") + TRIPLE_OFF + LINE
+    out += _txt(p.get("room") or "-") + TRIPLE_OFF + LINE
 
     # Table + date
-    table = p.get("table") or "—"
+    table = p.get("table") or "-"
     out += BOLD_ON + _txt(f"Tavolo: ") + BOLD_OFF + _txt(table) + LINE
     created = p.get("created_at") or ""
     if created:
