@@ -40,3 +40,13 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
 - P2: Configure RESEND_API_KEY if email-to-printer is desired (currently returns 400 by design).
 - P2: Optionally migrate build to Vite if a non-Emergent host is targeted.
 - Bridge setup: user copies /app/bridge to restaurant PC, pastes bridge token + API base, runs bridge.
+
+## Hardware / Print bridge deployment (2026-06-09)
+- DONE: Print bridge deployed on a dedicated Raspberry Pi 5 (Debian trixie, Pi `192.168.1.99`),
+  running 24/7 via systemd service `hotel-bridge.service` (enabled + active running).
+  bridge.py + bridge.ini live in `/home/hoteldelfino/hotel-bridge/`.
+  Config: api_base=https://rpi-print-bridge.preview.emergentagent.com/api, token=cac17028619f40c29753473cc1f8e76a,
+  printer Xprinter POS-80 at 192.168.1.9:9100. Verified end-to-end: test + order print OK.
+- Useful: `journalctl -u hotel-bridge -f` (logs), `sudo systemctl restart hotel-bridge`.
+- NOTE: agent cannot SSH to local IPs; all Pi setup done by guiding the user via Mac Terminal
+  (bridge.py transferred as base64 to avoid ESC/POS byte corruption on paste).
