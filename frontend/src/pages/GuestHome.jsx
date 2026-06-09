@@ -85,7 +85,7 @@ export default function GuestHome() {
         {dow !== 3 ? <div style={S.timeSub}>ingresso gradito entro le 20:30</div> : <div style={{ height: SPACING.xl }} />}
 
         <div style={S.disclaimer}>
-          <Info size={22} color={COLORS.secondary} style={{ marginBottom: 8 }} />
+          <Info size={28} color={COLORS.secondary} style={{ marginBottom: 8 }} />
           {DISCLAIMER[lang].map((p, i) => (
             <div key={i} style={{ ...S.disclaimerTxt, marginTop: i > 0 ? SPACING.sm : 0 }}>{p}</div>
           ))}
@@ -112,13 +112,13 @@ const S = {
   topBar: { display: "flex", alignItems: "center", padding: `${SPACING.sm}px ${SPACING.md}px` },
   scroll: { maxWidth: 640, margin: "0 auto", padding: `0 ${SPACING.lg}px`, display: "flex", flexDirection: "column", alignItems: "center" },
   logo: { width: 200, height: 200, objectFit: "contain", marginTop: SPACING.lg, marginBottom: SPACING.md, borderRadius: 12 },
-  hotel: { fontFamily: FONTS.heading, fontSize: 16, fontWeight: 700, color: COLORS.textMain, letterSpacing: 2, textAlign: "center", marginBottom: SPACING.xl },
-  menuLabel: { fontSize: 12, fontWeight: 700, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: 2 },
-  day: { fontFamily: FONTS.heading, fontSize: 24, fontWeight: 700, color: COLORS.primary, textAlign: "center", marginTop: 6 },
-  time: { fontFamily: FONTS.heading, fontSize: 22, color: COLORS.textMain, fontWeight: 800, textAlign: "center", marginTop: 10, letterSpacing: 0.5 },
-  timeSub: { fontSize: 15, color: COLORS.textMuted, fontWeight: 600, textAlign: "center", marginTop: 4, marginBottom: SPACING.xl, fontStyle: "italic" },
+  hotel: { fontFamily: FONTS.heading, fontSize: 21, fontWeight: 700, color: COLORS.textMain, letterSpacing: 2, textAlign: "center", marginBottom: SPACING.xl },
+  menuLabel: { fontSize: 16, fontWeight: 700, color: COLORS.textMuted, textTransform: "uppercase", letterSpacing: 2 },
+  day: { fontFamily: FONTS.heading, fontSize: 32, fontWeight: 700, color: COLORS.primary, textAlign: "center", marginTop: 6 },
+  time: { fontFamily: FONTS.heading, fontSize: 30, color: COLORS.textMain, fontWeight: 800, textAlign: "center", marginTop: 10, letterSpacing: 0.5 },
+  timeSub: { fontSize: 19, color: COLORS.textMuted, fontWeight: 600, textAlign: "center", marginTop: 4, marginBottom: SPACING.xl, fontStyle: "italic" },
   disclaimer: { padding: SPACING.lg, borderRadius: RADII.md, background: COLORS.secondaryLight, border: `1px solid ${COLORS.secondary}`, textAlign: "center", marginTop: SPACING.md },
-  disclaimerTxt: { fontSize: 14, color: COLORS.textMain, textAlign: "center", lineHeight: 1.5, fontWeight: 500 },
+  disclaimerTxt: { fontSize: 18, color: COLORS.textMain, textAlign: "center", lineHeight: 1.55, fontWeight: 500 },
   ctaWrap: { position: "fixed", left: 0, right: 0, bottom: 0, padding: `${SPACING.sm}px ${SPACING.md}px`, paddingBottom: SPACING.lg, maxWidth: 640, margin: "0 auto" },
   cta: { background: COLORS.primary, padding: "16px 24px", borderRadius: RADII.full, display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%", border: "none", cursor: "pointer", boxShadow: "0 6px 18px rgba(0,0,0,0.2)" },
   ctaTxt: { color: "#fff", fontWeight: 700, fontSize: 16 },
