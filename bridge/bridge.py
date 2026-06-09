@@ -98,21 +98,13 @@ def render_order(p: dict) -> bytes:
     out = bytearray()
     out += INIT
 
-    # Header
-    out += ALIGN_CENTER + BOLD_ON + WIDE_ON
-    out += _txt(p.get("hotel_name", "")) + LINE
-    out += WIDE_OFF + BOLD_OFF
-    out += _txt("COMANDA") + LINE
-    out += ALIGN_LEFT + _txt("-" * 32) + LINE
-
-    # Room number BIG
-    out += ALIGN_LEFT + BOLD_ON
-    out += _txt("CAMERA: ") + BOLD_OFF + TRIPLE_ON
-    out += _txt(p.get("room") or "-") + TRIPLE_OFF + LINE
-
-    # Table + date
+    # Table number BIG (first line)
     table = p.get("table") or "-"
-    out += BOLD_ON + _txt(f"Tavolo: ") + BOLD_OFF + _txt(table) + LINE
+    out += ALIGN_LEFT + BOLD_ON + _txt("TAVOLO: ") + BOLD_OFF + TRIPLE_ON
+    out += _txt(table) + TRIPLE_OFF + LINE
+
+    # Room number small (second line)
+    out += BOLD_ON + _txt("Camera: ") + BOLD_OFF + _txt(p.get("room") or "-") + LINE
     created = p.get("created_at") or ""
     if created:
         try:
@@ -148,16 +140,13 @@ def render_order(p: dict) -> bytes:
             pad = max(1, TOTAL - len(name) - len(qty_str))
             line = name + (" " * pad) + qty_str
             out += DOUBLE_ON + _txt(line) + DOUBLE_OFF + LINE
-        out += LINE
+        out += LINE + LINE
 
     # Notes
     notes = (p.get("notes") or "").strip()
     if notes:
         out += BOLD_ON + _txt("NOTE") + BOLD_OFF + LINE
         out += _txt(notes[:120]) + LINE + LINE
-
-    out += _txt("-" * 32) + LINE
-    out += ALIGN_CENTER + _txt("Buon servizio!") + LINE
 
     # Feed + cut
     out += FEED(4)
