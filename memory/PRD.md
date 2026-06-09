@@ -64,6 +64,17 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
 - Other preview changes NOT yet deployed to prod (need a Deploy): bigger guest-home fonts,
   Emergent badge hidden, empty-order backend guard (POST /api/orders rejects 0 items).
 
+## Code Quality cleanup (2026-06, fork)
+- DONE P0: Removed hardcoded admin password from `backend/tests/backend_test.py` → now reads
+  `TEST_ADMIN_EMAIL` / `TEST_ADMIN_PASSWORD` env vars (fallback to default admin@hotel.com/admin123).
+- DONE P2: Removed ALL `eslint-disable react-hooks/exhaustive-deps` suppressions (11 frontend files).
+  Effects now declare correct deps; loaders wrapped in `useCallback`; Orders.jsx & Summary.jsx use a
+  `didInit` ref guard to stay mount-only (date pickers do NOT auto-reload — only Apply/Calcola does).
+  Verified: CRA compiles with 0 warnings; frontend regression suite 100% (iteration_2.json), 0 pageerrors.
+- DEFERRED (user declined for now, production-risk): migrate admin JWT from localStorage → httpOnly cookies (P1).
+- BACKLOG (needs explicit consent, app is LIVE): refactor OrderPage.jsx (cyclomatic complexity ~130) into
+  smaller components; refactor server.py `_build_print_payload` / `_generate_a6_pdf` complexity.
+
 ## Backlog / Next
 - P0 (optional): user can redeploy production to publish: bigger menu fonts, hidden Emergent badge,
   empty-order guard, and the /api/bridge/script endpoint. Printing already works without it.
