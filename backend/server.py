@@ -132,9 +132,18 @@ class Menu(BaseModel):
     categories: List[MenuCategory]
 
 
+class MenuVariant(BaseModel):
+    key: str
+    icon: Optional[str] = None
+    label: L10n
+    categories: List[MenuCategory]
+
+
 class MenuUpdate(BaseModel):
     title: L10n
     categories: List[MenuCategory]
+    variants_mode: Optional[str] = None
+    variants: Optional[List[MenuVariant]] = None
 
 
 class SelectedItem(BaseModel):
@@ -430,7 +439,7 @@ async def update_kids_menu(body: KidsMenuUpdate, _=Depends(get_current_admin)) -
 async def update_menu(day: int, body: MenuUpdate, _=Depends(get_current_admin)) -> dict:
     if day < 0 or day > 6:
         raise HTTPException(status_code=400, detail="day must be 0..6")
-    payload = body.model_dump()
+    payload = body.model_dump(exclude_none=True)
     payload["updated_at"] = datetime.now(timezone.utc).isoformat()
     await db.menus.update_one({"day_of_week": day}, {"$set": payload}, upsert=True)
     out = await db.menus.find_one({"day_of_week": day}, {"_id": 0})

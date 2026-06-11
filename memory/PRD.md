@@ -80,3 +80,16 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   empty-order guard, and the /api/bridge/script endpoint. Printing already works without it.
 - P1: split server.py into routers; set production JWT_SECRET + ADMIN_*_SEED via deploy secrets.
 - P2: RESEND_API_KEY for email-to-printer; Vite migration if non-Emergent host targeted.
+
+## Aggiornamento menu giugno 2026 (fork, 2026-06-11)
+- MERCOLEDI (day 2) e VENERDI (day 4): nuovi menu dai PDF utente, con allergeni + traduzioni IT/EN/DE.
+  Applicati in PREVIEW (DB) e PUSHATI IN PRODUZIONE via PUT /api/admin/menus/{day} (live subito).
+- GIOVEDI (day 3): "Cena tipica Elbana" formato mare_terra (Menu Mare / Menu Terra, contatori quantita,
+  kids menu sotto). Applicato in PREVIEW. In PRODUZIONE serve REDEPLOY perche' MenuUpdate (server.py)
+  ora accetta `variants_mode`/`variants` (prima li scartava). Dopo il deploy eseguire:
+  `python3 /app/backend/menus_2026_06.py api https://table-to-kitchen-17.emergent.host 3`
+- server.py: MenuUpdate + MenuVariant model; update_menu usa model_dump(exclude_none=True)
+  (cosi' il salvataggio dall'editor admin non cancella le varianti mare/terra).
+- Dati menu riutilizzabili in /app/backend/menus_2026_06.py (modalita' db e api).
+- Verifiche: UI day3 contatori 3 mare + 1 terra OK, kids menu presente; comanda di stampa raggruppata
+  per portata con quantita' corrette (_build_print_payload gia' supportava variants); day2 OK in UI.
