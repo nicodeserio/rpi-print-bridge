@@ -37,6 +37,12 @@ async function request(path, opts = {}) {
     body: opts.body ? JSON.stringify(opts.body) : undefined,
   });
   if (!res.ok) {
+    if (res.status === 401 && opts.auth) {
+      // Sessione admin scaduta: torna al login
+      clearToken();
+      window.location.href = "/admin/login";
+      throw new Error("Sessione scaduta, effettua di nuovo il login");
+    }
     let detail = res.statusText;
     try {
       const j = await res.json();

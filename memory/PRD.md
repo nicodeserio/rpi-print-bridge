@@ -95,3 +95,7 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   per portata con quantita' corrette (_build_print_payload gia' supportava variants); day2 OK in UI.
 - 2026-06-11: dopo redeploy utente, day 3 (Cena tipica Elbana mare/terra) PUSHATO IN PRODUZIONE e
   verificato via API pubblica. Tutti e 3 i menu (mer/gio/ven) ora LIVE.
+- 2026-06-11: fix UX sessione scaduta — api.js: su 401 (token JWT admin scaduto, durata 24h)
+  ora clearToken + redirect automatico a /admin/login invece di mostrare "Errore".
+  Testato in preview (token finto -> redirect OK, login normale OK). DA DEPLOYARE per la produzione
+  (non urgente: in produzione basta rifare il login).
