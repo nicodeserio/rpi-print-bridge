@@ -9,6 +9,7 @@ import { COLORS, FONTS, RADII, SPACING } from "@/theme";
 import { Button, Spinner, useT, inputStyle } from "@/components/kit";
 
 const CATEGORY_LABEL = {
+  menu: "Menu",
   antipasto: "Antipasto",
   primi: "Primi",
   secondi: "Secondi",
@@ -113,7 +114,7 @@ export default function AdminOrderDetail() {
           <div style={S.ticketMeta}>{dayName(order.day_of_week, lang)} · {order.menu_title_it}</div>
           <div style={S.ticketDivider} />
 
-          {["antipasto", "primi", "secondi", "contorni", "dolce", "kids_primi", "kids_secondi", "kids_freddi"].map((k) =>
+          {["menu", "antipasto", "primi", "secondi", "contorni", "dolce", "kids_primi", "kids_secondi", "kids_freddi"].map((k) =>
             byCat[k] ? (
               <div key={k} style={{ marginBottom: SPACING.sm }}>
                 <div style={S.ticketCat}>{CATEGORY_LABEL[k]?.toUpperCase()}</div>

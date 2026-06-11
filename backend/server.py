@@ -505,8 +505,8 @@ async def orders_summary(date: str, _=Depends(get_current_admin)) -> dict:
     orders = await cursor.to_list(length=10000)
 
     kids_to_adult = {"kids_primi": "primi", "kids_secondi": "secondi", "kids_freddi": "secondi"}
-    sec_labels = {"antipasto": "Antipasto", "primi": "Primi", "secondi": "Secondi", "dolce": "Dolce"}
-    sec_order = ["antipasto", "primi", "secondi", "dolce"]
+    sec_labels = {"menu": "Menu", "antipasto": "Antipasto", "primi": "Primi", "secondi": "Secondi", "dolce": "Dolce"}
+    sec_order = ["menu", "antipasto", "primi", "secondi", "dolce"]
 
     sections: dict = {k: {} for k in sec_order}
     total_orders = len(orders)
@@ -623,12 +623,13 @@ def _generate_a6_pdf(order: dict, hotel_name: str) -> bytes:
         items_by_cat.setdefault(key, []).append(it)
 
     section_labels = {
+        "menu": "Menu",
         "antipasto": "Antipasto",
         "primi": "Primi",
         "secondi": "Secondi",
         "dolce": "Dolce",
     }
-    section_order = ["antipasto", "primi", "secondi", "dolce"]
+    section_order = ["menu", "antipasto", "primi", "secondi", "dolce"]
 
     def item_line(label: str, qty: int, side: Optional[str]):
         suffix = ""
@@ -763,8 +764,9 @@ async def _build_print_payload(kind: str, ref_id: str) -> Optional[dict]:
                     for it in (cat.get("items") or []):
                         if it.get("id"):
                             allergen_by_id[it["id"]] = it.get("allergens", []) or []
-        cat_order = ["antipasto", "primi", "secondi", "kids_primi", "kids_secondi", "kids_freddi", "dolce"]
+        cat_order = ["menu", "antipasto", "primi", "secondi", "kids_primi", "kids_secondi", "kids_freddi", "dolce"]
         cat_labels = {
+            "menu": "MENU",
             "antipasto": "ANTIPASTO",
             "primi": "PRIMI",
             "secondi": "SECONDI",
@@ -814,8 +816,8 @@ async def _build_print_payload(kind: str, ref_id: str) -> Optional[dict]:
         cursor = db.orders.find({"created_at": {"$regex": f"^{ref_id}"}}, {"_id": 0})
         orders = await cursor.to_list(length=10000)
         kids_to_adult = {"kids_primi": "primi", "kids_secondi": "secondi", "kids_freddi": "secondi"}
-        sec_labels = {"antipasto": "ANTIPASTO", "primi": "PRIMI", "secondi": "SECONDI", "dolce": "DOLCE"}
-        sec_order = ["antipasto", "primi", "secondi", "dolce"]
+        sec_labels = {"menu": "MENU", "antipasto": "ANTIPASTO", "primi": "PRIMI", "secondi": "SECONDI", "dolce": "DOLCE"}
+        sec_order = ["menu", "antipasto", "primi", "secondi", "dolce"]
         sections_map: dict = {k: {} for k in sec_order}
         total_orders = len(orders)
         total_dishes = 0

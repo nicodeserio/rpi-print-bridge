@@ -151,11 +151,8 @@ export default function OrderPage() {
       for (const v of (menu.variants || [])) {
         const qty = variantCounts[v.key] || 0;
         if (qty <= 0) continue;
-        for (const cat of v.categories) {
-          for (const it of cat.items) {
-            out.push({ item_id: it.id, category_key: cat.key, name_it: it.name.it, short_it: it.name.it, quantity: qty });
-          }
-        }
+        const label = v.label?.it || v.key;
+        out.push({ item_id: `variant-${v.key}`, category_key: "menu", name_it: label, short_it: label, quantity: qty });
       }
       for (const cat of (menu.kids_menu?.categories || [])) {
         const cQ = quantities[cat.key] || {};

@@ -99,3 +99,9 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   ora clearToken + redirect automatico a /admin/login invece di mostrare "Errore".
   Testato in preview (token finto -> redirect OK, login normale OK). DA DEPLOYARE per la produzione
   (non urgente: in produzione basta rifare il login).
+- 2026-06-11 (sera): menu fisso giovedì — comande/report compatti. OrderPage ora invia UNA riga per
+  variante (category_key "menu", name "Menu Mare"/"Menu Terra" x qty) invece dei 4 piatti espansi.
+  server.py: sezione "menu"/"MENU" aggiunta per prima in orders_summary, _build_print_payload (order
+  e summary) e _generate_a6_pdf. OrderDetail.jsx: categoria "menu" in testa. Piatti baby invariati.
+  Testato e2e in preview (ordine 3 mare + 1 terra + 1 baby -> comanda, riepilogo web/stampa, PDF, dettaglio).
+  RICHIEDE DEPLOY per la produzione (insieme al fix sessione scaduta gia' pronto).
