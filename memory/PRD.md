@@ -93,3 +93,5 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
 - Dati menu riutilizzabili in /app/backend/menus_2026_06.py (modalita' db e api).
 - Verifiche: UI day3 contatori 3 mare + 1 terra OK, kids menu presente; comanda di stampa raggruppata
   per portata con quantita' corrette (_build_print_payload gia' supportava variants); day2 OK in UI.
+- 2026-06-11: dopo redeploy utente, day 3 (Cena tipica Elbana mare/terra) PUSHATO IN PRODUZIONE e
+  verificato via API pubblica. Tutti e 3 i menu (mer/gio/ven) ora LIVE.
