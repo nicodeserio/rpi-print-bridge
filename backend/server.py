@@ -45,7 +45,7 @@ MONGO_URL = os.environ["MONGO_URL"]
 DB_NAME = os.environ.get("DB_NAME", "hotel_delfino")
 JWT_SECRET = os.environ.get("JWT_SECRET", "delfino-dev-secret-change-in-production")
 JWT_ALGO = "HS256"
-JWT_EXPIRE_HOURS = 24
+JWT_EXPIRE_HOURS = 24 * 7  # 7 giorni: la caposala non deve rifare il login ogni giorno
 
 ADMIN_EMAIL_SEED = os.environ.get("ADMIN_EMAIL_SEED", "admin@hotel.com")
 ADMIN_PASSWORD_SEED = os.environ.get("ADMIN_PASSWORD_SEED", "admin123")
