@@ -48,7 +48,12 @@ class TestMenus:
         assert r.status_code == 200, r.text
         data = r.json()
         assert data["day_of_week"] == day
-        assert len(data["categories"]) > 0
+        if data.get("variants_mode") == "mare_terra":
+            # Menu fisso (es. cena tipica): varianti al posto delle categorie
+            assert len(data["variants"]) > 0
+            assert all(len(v["categories"]) > 0 for v in data["variants"])
+        else:
+            assert len(data["categories"]) > 0
 
     def test_menu_invalid_day(self, s):
         r = s.get(f"{API}/menus/9")

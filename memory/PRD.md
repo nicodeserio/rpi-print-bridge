@@ -108,3 +108,7 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
 - 2026-06-11: durata sessione admin estesa 24h -> 7 giorni (JWT_EXPIRE_HOURS = 24*7 in server.py,
   richiesta utente). Login flow invariato (Bearer/localStorage). Testato: token nuovo dura 7gg, /auth/me OK.
   Va live col prossimo deploy insieme a comande compatte giovedì + redirect 401.
+- 2026-06-11: BUG FIX comanda — SHORT_OVERRIDES era keyed per item-id (ven-s2="Scaloppine" stantio
+  dal vecchio menu venerdì): il Roast beef stampava "Scaloppina". Ora derive_short usa il NOME italiano
+  del piatto (robusto ai cambi menu) + override aggiunti per menu giugno (Roast beef, Insalata tonno,
+  Cuore caldo). Test backend aggiornato per formato mare_terra (29/29 pass). RICHIEDE DEPLOY.

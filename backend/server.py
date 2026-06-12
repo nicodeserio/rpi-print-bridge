@@ -220,18 +220,24 @@ FILLER_WORDS = {
     "the", "with", "and", "of", "to", "from",
 }
 
-# Per-item short overrides keyed by item id (when default heuristic doesn't match user's preferred name).
+# Short overrides keyed by Italian dish name (lowercase, no asterisks).
+# Robust to menu edits: if a dish changes, the override simply stops matching
+# and the default heuristic (first significant word) applies.
 SHORT_OVERRIDES = {
-    "lun-s1": "Merluzzo",     # Suprema di merluzzo → Merluzzo
-    "mar-s2": "Agnello",      # Costine di agnello → Agnello
-    "mar-s3": "Arista",       # Arista porchettata → Arista
-    "gio-s1": "Branzino",
-    "ven-s2": "Scaloppine",
-    "ven-s3": "Insalatona",
-    "sab-s1": "Moscardini",
-    "sab-s2": "Vitello",
-    "dom-s2": "Cinghiale",
-    "dom-s3": "Prosciutto",
+    "suprema di merluzzo scottato in padella": "Merluzzo",
+    "costine di agnello impanate con erbe aromatiche": "Agnello",
+    "arista porchettata alla crudaiola": "Arista",
+    "filetto di branzino in crosta": "Branzino",
+    "scaloppine al limone": "Scaloppine",
+    "insalatona con pollo grigliato": "Insalatona",
+    "zuppetta di moscardini all'elbana": "Moscardini",
+    "nodino di vitello alla griglia": "Vitello",
+    "cinghiale all'elbana": "Cinghiale",
+    "prosciutto di parma e melone": "Prosciutto",
+    # Menu giugno 2026
+    "roast beef all'inglese": "Roast beef",
+    "insalata tonno, fagioli e cipolla di tropea": "Insalata tonno",
+    "cuore caldo al cioccolato": "Cuore caldo",
 }
 
 
@@ -239,9 +245,10 @@ def derive_short(item: dict) -> str:
     """Return a short, ticket-friendly name for an item."""
     if item.get("short"):
         return item["short"]
-    if item["id"] in SHORT_OVERRIDES:
-        return SHORT_OVERRIDES[item["id"]]
     name = item.get("name", {}).get("it", "")
+    key = name.replace("*", "").lower().strip()
+    if key in SHORT_OVERRIDES:
+        return SHORT_OVERRIDES[key]
     cleaned = re.sub(r"[*\-,()]", " ", name)
     words = [w for w in cleaned.split() if w]
     keep = [w for w in words if w.lower() not in FILLER_WORDS]
