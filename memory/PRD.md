@@ -112,3 +112,9 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   dal vecchio menu venerdì): il Roast beef stampava "Scaloppina". Ora derive_short usa il NOME italiano
   del piatto (robusto ai cambi menu) + override aggiunti per menu giugno (Roast beef, Insalata tonno,
   Cuore caldo). Test backend aggiornato per formato mare_terra (29/29 pass). RICHIEDE DEPLOY.
+- 2026-06-12: nomi brevi menu bambini in comanda/report (richiesta utente):
+  "Piatto di prosciutto cotto e formaggio" -> "Cotto e Formaggio", "crudo" -> "Crudo e Formaggio",
+  "Petto di pollo alla piastra" -> "Petto di Pollo". Implementazione: override per NOME in SHORT_OVERRIDES;
+  derive_short per item kid-* default = nome completo; i 4 punti di render (print order, print summary,
+  orders_summary, A6 PDF) ora usano short_it anche per i kids. Test: comanda+riepilogo+PDF ok, pytest 29/29.
+  RICHIEDE DEPLOY (insieme a fix Roast beef, comande compatte giovedi', sessione 7gg, redirect 401).

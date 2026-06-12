@@ -238,6 +238,10 @@ SHORT_OVERRIDES = {
     "roast beef all'inglese": "Roast beef",
     "insalata tonno, fagioli e cipolla di tropea": "Insalata tonno",
     "cuore caldo al cioccolato": "Cuore caldo",
+    # Menu bambini (richiesta utente)
+    "piatto di prosciutto cotto e formaggio": "Cotto e Formaggio",
+    "piatto di prosciutto crudo e formaggio": "Crudo e Formaggio",
+    "petto di pollo alla piastra": "Petto di Pollo",
 }
 
 
@@ -249,6 +253,9 @@ def derive_short(item: dict) -> str:
     key = name.replace("*", "").lower().strip()
     if key in SHORT_OVERRIDES:
         return SHORT_OVERRIDES[key]
+    # Piatti bambini: senza override si stampa il nome completo (già corto)
+    if str(item.get("id", "")).startswith("kid"):
+        return name
     cleaned = re.sub(r"[*\-,()]", " ", name)
     words = [w for w in cleaned.split() if w]
     keep = [w for w in words if w.lower() not in FILLER_WORDS]
@@ -526,8 +533,7 @@ async def orders_summary(date: str, _=Depends(get_current_admin)) -> dict:
             cat = kids_to_adult.get(cat, cat)
             if cat not in sections:
                 continue
-            is_kid = (it.get("category_key") or "").startswith("kids_")
-            name = (it.get("name_it") if is_kid else (it.get("short_it") or it.get("name_it"))) or it.get("name_it", "")
+            name = (it.get("short_it") or it.get("name_it")) or it.get("name_it", "")
             qv = int(it.get("quantity", 1) or 1)
             row = sections[cat].setdefault(name, {"qty": 0, "ins": 0, "cont": 0})
             row["qty"] += qv
@@ -657,8 +663,7 @@ def _generate_a6_pdf(order: dict, hotel_name: str) -> bytes:
         c.setFont("Helvetica", 10.5)
         for it in items:
             # For kids items use the full name; for adult items use the short name.
-            is_kid = (it.get("category_key") or "").startswith("kids_")
-            label = (it.get("name_it") if is_kid else it.get("short_it")) or it.get("name_it") or ""
+            label = it.get("short_it") or it.get("name_it") or ""
             qty = int(it.get("quantity", 1) or 1)
             line = item_line(label, qty, it.get("side"))
             c.drawString(left + 2 * mm, y, line)
@@ -789,8 +794,7 @@ async def _build_print_payload(kind: str, ref_id: str) -> Optional[dict]:
                 groups.setdefault(cat, [])
                 cat_labels.setdefault(cat, cat.upper())
                 cat_order.append(cat) if cat not in cat_order else None
-            is_kid = cat.startswith("kids_")
-            name = (it.get("name_it") if is_kid else (it.get("short_it") or it.get("name_it"))) or ""
+            name = (it.get("short_it") or it.get("name_it")) or ""
             line = {
                 "name": name,
                 "qty": int(it.get("quantity", 1) or 1),
@@ -835,8 +839,7 @@ async def _build_print_payload(kind: str, ref_id: str) -> Optional[dict]:
                 cat = kids_to_adult.get(cat, cat)
                 if cat not in sections_map:
                     continue
-                is_kid = (it.get("category_key") or "").startswith("kids_")
-                name = (it.get("name_it") if is_kid else (it.get("short_it") or it.get("name_it"))) or ""
+                name = (it.get("short_it") or it.get("name_it")) or ""
                 qv = int(it.get("quantity", 1) or 1)
                 row = sections_map[cat].setdefault(name, {"qty": 0})
                 row["qty"] += qv
