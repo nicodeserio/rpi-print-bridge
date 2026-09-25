@@ -437,7 +437,7 @@ async def get_kids_menu() -> dict:
 
 class KidsMenuUpdate(BaseModel):
     title: L10n
-    categories: List[MenuCategory]
+    categories: List[MenuCategory] = Field(..., min_length=1)
 
 
 @api.put("/admin/kids_menu")

@@ -118,3 +118,13 @@ Admin: admin@hotel.com / admin123 (seeded). See /app/memory/test_credentials.md.
   derive_short per item kid-* default = nome completo; i 4 punti di render (print order, print summary,
   orders_summary, A6 PDF) ora usano short_it anche per i kids. Test: comanda+riepilogo+PDF ok, pytest 29/29.
   RICHIEDE DEPLOY (insieme a fix Roast beef, comande compatte giovedi', sessione 7gg, redirect 401).
+- 2026-06-13: BUG fix + feature (richieste utente):
+  a) input Numero camera e Numero tavolo /order: rimosso inputMode="numeric", ora type="text"
+     con autoCapitalize="characters" -> accettano V1, V2, D21, Stenella, ecc.
+  b) NUOVA pagina Admin Menu Bambini (/admin/kids-menu, pulsante Baby nell'header ordini):
+     modifica nome IT/EN/DE + allergeni per ogni piatto, aggiungi/rimuovi piatti, salva.
+     Sfrutta endpoint gia' esistenti GET /api/kids_menu e PUT /api/admin/kids_menu.
+  c) HARDENING: KidsMenuUpdate.categories ora Field(..., min_length=1) per evitare wipe accidentale
+     del menu con array vuoto. Errore di rete nel save() ora mostrato con alert().
+  Testing agent iteration_3.json: 32/32 backend pytest, tutti i behavior frontend PASS. State DB pulito.
+  RICHIEDE DEPLOY.

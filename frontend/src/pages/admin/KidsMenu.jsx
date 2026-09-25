@@ -73,6 +73,8 @@ export default function AdminKidsMenu() {
       await api.updateKidsMenu({ title: menu.title, categories: menu.categories });
       setSavedTick(true);
       setTimeout(() => setSavedTick(false), 1800);
+    } catch (e) {
+      alert("Errore nel salvataggio: " + (e?.message || "riprova"));
     } finally {
       setSaving(false);
     }
