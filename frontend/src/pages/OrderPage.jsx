@@ -329,15 +329,15 @@ export default function OrderPage() {
         <div style={S.tableRow}>
           <div style={{ flex: 1 }}>
             <Field label={tt("room_number")} required>
-              <input data-testid="input-room" inputMode="numeric"
+              <input data-testid="input-room" type="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false}
                 style={{ ...inputStyle, ...S.inputHighlight, ...(errorMsg && !room.trim() ? S.inputError : {}) }}
-                value={room} onChange={(e) => { setRoom(e.target.value); if (errorMsg) setErrorMsg(null); }} placeholder="es. 204" />
+                value={room} onChange={(e) => { setRoom(e.target.value); if (errorMsg) setErrorMsg(null); }} placeholder="es. 204, D5, V2" />
             </Field>
           </div>
           <div style={{ width: SPACING.md }} />
           <div style={{ flex: 1 }}>
             <Field label={`${tt("table_number")} (opz.)`}>
-              <input data-testid="input-table" inputMode="numeric" style={inputStyle} value={table} onChange={(e) => setTable(e.target.value)} placeholder="—" />
+              <input data-testid="input-table" type="text" autoCapitalize="characters" autoComplete="off" autoCorrect="off" spellCheck={false} style={inputStyle} value={table} onChange={(e) => setTable(e.target.value)} placeholder="—" />
             </Field>
           </div>
         </div>

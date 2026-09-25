@@ -9,6 +9,7 @@ import AdminLogin from "@/pages/admin/Login";
 import AdminOrders from "@/pages/admin/Orders";
 import AdminOrderDetail from "@/pages/admin/OrderDetail";
 import AdminMenus from "@/pages/admin/Menus";
+import AdminKidsMenu from "@/pages/admin/KidsMenu";
 import AdminPreview from "@/pages/admin/Preview";
 import AdminPrinter from "@/pages/admin/Printer";
 import AdminQR from "@/pages/admin/QR";
@@ -28,6 +29,7 @@ function App() {
             <Route path="/admin" element={<AdminOrders />} />
             <Route path="/admin/order/:id" element={<AdminOrderDetail />} />
             <Route path="/admin/menus" element={<AdminMenus />} />
+            <Route path="/admin/kids-menu" element={<AdminKidsMenu />} />
             <Route path="/admin/preview" element={<AdminPreview />} />
             <Route path="/admin/printer" element={<AdminPrinter />} />
             <Route path="/admin/qr" element={<AdminQR />} />

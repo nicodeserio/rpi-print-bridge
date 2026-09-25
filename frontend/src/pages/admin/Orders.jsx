@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Eye, Printer, BarChart3, BookOpen, QrCode, Settings as SettingsIcon, LogOut, Search, ChevronRight, UtensilsCrossed } from "lucide-react";
+import { Eye, Printer, BarChart3, BookOpen, Baby, QrCode, Settings as SettingsIcon, LogOut, Search, ChevronRight, UtensilsCrossed } from "lucide-react";
 
 import { api, clearToken, getToken } from "@/api";
 import { DateField, todayISO } from "@/components/DateField";
@@ -57,6 +57,7 @@ export default function AdminOrders() {
     { id: "printer", testid: "nav-printer-btn", Icon: Printer, to: "/admin/printer" },
     { id: "summary", testid: "nav-summary-btn", Icon: BarChart3, to: "/admin/summary" },
     { id: "menus", testid: "nav-menus-btn", Icon: BookOpen, to: "/admin/menus" },
+    { id: "kids", testid: "nav-kids-menu-btn", Icon: Baby, to: "/admin/kids-menu" },
     { id: "qr", testid: "nav-qr-btn", Icon: QrCode, to: "/admin/qr" },
     { id: "settings", testid: "nav-settings-btn", Icon: SettingsIcon, to: "/admin/settings" },
   ];

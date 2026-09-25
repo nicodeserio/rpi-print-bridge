@@ -82,6 +82,9 @@ export const api = {
   updateSettings: (p) => request("/admin/settings", { method: "PUT", body: p, auth: true }),
   updateMenu: (day, payload) =>
     request(`/admin/menus/${day}`, { method: "PUT", body: payload, auth: true }),
+  getKidsMenu: () => request("/kids_menu"),
+  updateKidsMenu: (payload) =>
+    request("/admin/kids_menu", { method: "PUT", body: payload, auth: true }),
   dailySummary: (date) => request(`/orders/summary/${date}`, { auth: true }),
   roomsStatus: (date) => request(`/admin/rooms-status/${date}`, { auth: true }),
   hotelRooms: () => request("/admin/rooms", { auth: true }),
